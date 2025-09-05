@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack - Smart Attendance System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Added animated background and hero section -->
+    <div class="animated-bg">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+    </div>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <div class="logo-container">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>EduTrack</h1>
+            </div>
+            <p class="hero-subtitle">Smart Attendance Management for Modern Education</p>
+            <div class="feature-highlights">
+                <div class="feature-item">
+                    <i class="fas fa-qrcode"></i>
+                    <span>QR Code Scanning</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Real-time Analytics</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Mobile Friendly</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="auth-container">
+            <!-- Enhanced login form with modern styling -->
+            <div id="loginForm" class="form-container active">
+                <div class="form-header">
+                    <h2><i class="fas fa-sign-in-alt"></i> Welcome Back</h2>
+                    <p>Sign in to your account to continue</p>
+                </div>
+                <form id="login">
+                    <div class="form-group">
+                        <label for="loginEmail"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sign In
+                    </button>
+                </form>
+                <div class="form-divider">
+                    <span>New to EduTrack?</span>
+                </div>
+                <button class="btn btn-outline" onclick="showRegisterForm()">
+                    <i class="fas fa-user-plus"></i>
+                    Create Teacher Account
+                </button>
+            </div>
+
+            <!-- Enhanced registration form -->
+            <div id="registerForm" class="form-container">
+                <div class="form-header">
+                    <h2><i class="fas fa-user-plus"></i> Join EduTrack</h2>
+                    <p>Create your teacher account to get started</p>
+                </div>
+                <form id="register">
+                    <div class="form-group">
+                        <label for="registerName"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="registerName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="registerEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="registerPassword" placeholder="Create a strong password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        Create Account
+                    </button>
+                </form>
+                <div class="form-divider">
+                    <span>Already have an account?</span>
+                </div>
+                <button class="btn btn-outline" onclick="showLoginForm()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Sign In Instead
+                </button>
+            </div>
+
+            <!-- Enhanced message display with icons -->
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+
+    <!-- Added footer with additional info -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>EduTrack</h4>
+                <p>Revolutionizing attendance management with smart technology</p>
+            </div>
+            <div class="footer-section">
+                <h4>Features</h4>
+                <ul>
+                    <li>QR Code Scanning</li>
+                    <li>Real-time Reports</li>
+                    <li>Student Management</li>
+                    <li>Analytics Dashboard</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li>Help Center</li>
+                    <li>Contact Us</li>
+                    <li>Documentation</li>
+                    <li>System Status</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 EduTrack. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

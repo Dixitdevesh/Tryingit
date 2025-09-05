@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Attendance System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="dashboard-header">
+            <h1>Student Dashboard</h1>
+            <button onclick="logout()" class="btn btn-secondary">Logout</button>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Student QR Code Section -->
+            <section class="card text-center">
+                <h2>Your QR Code</h2>
+                <div id="studentQRCode" class="qr-code-container">
+                    <p>Loading QR Code...</p>
+                </div>
+                <button onclick="generateStudentQR()" class="btn btn-primary">Refresh QR Code</button>
+            </section>
+
+            <!-- Attendance Record Section -->
+            <section class="card">
+                <h2>Your Attendance Record</h2>
+                <button onclick="getStudentWeeklyReport()" class="btn btn-primary">Load Weekly Report</button>
+                <div id="studentAttendanceRecord"></div>
+            </section>
+        </div>
+
+        <!-- Message Display -->
+        <div id="message" class="message"></div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

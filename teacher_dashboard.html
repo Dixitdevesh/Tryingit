@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Attendance System</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- QR Code Scanner Library -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="dashboard-header">
+            <h1>Teacher Dashboard</h1>
+            <button onclick="logout()" class="btn btn-secondary">Logout</button>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Add Single Student Section -->
+            <section class="card">
+                <h2>Add Single Student</h2>
+                <form id="addStudentForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentName">Name:</label>
+                            <input type="text" id="studentName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentEmail">Email:</label>
+                            <input type="email" id="studentEmail" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentClass">Class:</label>
+                            <input type="text" id="studentClass" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentSection">Section:</label>
+                            <input type="text" id="studentSection" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentRoll">Roll No:</label>
+                            <input type="text" id="studentRoll" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Student</button>
+                </form>
+            </section>
+
+            <!-- Upload Excel Section -->
+            <section class="card">
+                <h2>Upload Students Excel File</h2>
+                <form id="uploadExcelForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="excelFile">Choose Excel File:</label>
+                        <input type="file" id="excelFile" accept=".xlsx,.xls" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Upload Students</button>
+                </form>
+            </section>
+
+            <!-- QR Scanner Section -->
+            <section class="card">
+                <h2>Mark Attendance via QR Scanner</h2>
+                <div class="scanner-container">
+                    <button id="startScanBtn" class="btn btn-success" onclick="startQRScanner()">Start QR Scanner</button>
+                    <button id="stopScanBtn" class="btn btn-danger" onclick="stopQRScanner()" style="display: none;">Stop Scanner</button>
+                    <div id="qr-reader" style="width: 100%; max-width: 500px; margin: 20px auto;"></div>
+                    <div id="qr-reader-results"></div>
+                </div>
+            </section>
+
+            <!-- Students List Section -->
+            <section class="card">
+                <h2>Students List</h2>
+                <button onclick="loadStudents()" class="btn btn-primary">Refresh Students</button>
+                <div id="studentsList" class="students-grid"></div>
+            </section>
+
+            <!-- Weekly Reports Section -->
+            <section class="card">
+                <h2>Weekly Attendance Reports</h2>
+                <div class="form-group">
+                    <label for="reportStudentId">Select Student ID for Report:</label>
+                    <input type="text" id="reportStudentId" placeholder="Enter Student ID">
+                    <button onclick="getWeeklyReport()" class="btn btn-primary">Get Report</button>
+                </div>
+                <div id="weeklyReportResults"></div>
+            </section>
+        </div>
+
+        <!-- Message Display -->
+        <div id="message" class="message"></div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
